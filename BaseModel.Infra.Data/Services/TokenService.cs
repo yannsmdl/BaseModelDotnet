@@ -41,7 +41,7 @@ namespace BaseModel.Infra.Data.Services
                 claims.Add(new Claim("roles", role));
             }
 
-            var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_configuration["Jwt:SecretKey"]));
+            var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_configuration["Jwt:SecretKey"] ?? throw new InvalidOperationException("Jwt:SecretKey nao configurada. Defina a variavel de ambiente Jwt__SecretKey ou use dotnet user-secrets.")));
             var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
             var expiration = DateTime.UtcNow.AddHours(8);
 
