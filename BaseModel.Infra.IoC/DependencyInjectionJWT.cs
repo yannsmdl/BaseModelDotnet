@@ -32,7 +32,7 @@ namespace BaseModel.Infra.IoC
                     ValidAudience = configuration["Jwt:Audience"],
                     SaveSigninToken = true,
                     IssuerSigningKey = new SymmetricSecurityKey(
-                         Encoding.UTF8.GetBytes(configuration["Jwt:SecretKey"])),
+                         Encoding.UTF8.GetBytes(configuration["Jwt:SecretKey"] ?? throw new InvalidOperationException("Jwt:SecretKey nao configurada. Defina a variavel de ambiente Jwt__SecretKey ou use dotnet user-secrets."))),
                     ClockSkew = TimeSpan.Zero
                 };
 
